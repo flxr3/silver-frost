@@ -66,3 +66,9 @@ For on-chain verification, use the [Devnet verification checklist](DEVNET-VERIFI
 - Changed the local verifier to exit unsuccessfully when any expected value differs, rather than only printing a warning.
 - Updated the GitHub Actions workflow to check the token program owner and run when the verifier script changes.
 - These are verification-only changes; no wallet connection, signing, token transfer or on-chain modification was performed.
+
+
+### Security, privacy and trust
+- Added an incident response procedure for suspected compromise, impersonation and scam activity.
+- Added a privacy and data-minimization notice explaining the current informational website and requiring a separate review before any future data collection.
+- Linked both documents from the public README and website resources.
