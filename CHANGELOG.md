@@ -44,3 +44,10 @@ For on-chain verification, use the [Devnet verification checklist](DEVNET-VERIFI
 - Verified mint account type, 100,000,000 SFR supply, 6 decimals, initialized state, and absent mint/freeze authorities.
 - Published the verification result and workflow-history link in the project status documentation and website.
 - No Mainnet deployment, liquidity pool, public sale, or token transfer was performed.
+
+
+## 2026-12-25 — Mainnet readiness preparation
+
+- Added MAINNET-READINESS.md with a zero-budget preparation plan, proposed distribution disclosure requirements, liquidity cost reality, and explicit approval gates.
+- Updated the launch plan and roadmap to mark the successful finalized Devnet RPC verification complete.
+- No Mainnet mint, liquidity pool, token transfer, or paid service was created or authorized.
