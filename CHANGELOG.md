@@ -36,3 +36,11 @@ This file records public project-documentation changes. It is not an on-chain tr
 - Budget: $0; no spending authorized
 
 For on-chain verification, use the [Devnet verification checklist](DEVNET-VERIFICATION.md) and verify the current account state directly on Solana Explorer. Do not treat this changelog as proof of authority settings, holder balances, audit status or deployment status.
+
+
+## 2026-12-25 — Live Devnet RPC verification
+
+- Added a read-only automated Solana Devnet RPC workflow and confirmed a successful finalized account check.
+- Verified mint account type, 100,000,000 SFR supply, 6 decimals, initialized state, and absent mint/freeze authorities.
+- Published the verification result and workflow-history link in the project status documentation and website.
+- No Mainnet deployment, liquidity pool, public sale, or token transfer was performed.
