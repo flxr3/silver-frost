@@ -1,0 +1,27 @@
+name: Silver Frost Devnet wallet balance check
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "17 17 * * 1"
+  push:
+    paths:
+      - "scripts/check-devnet-wallet.py"
+      - ".github/workflows/devnet-wallet-check.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  check-wallet:
+    name: Read-only Devnet SOL and SFR balance check
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check public wallet balances
+        env:
+          RPC_URL: https://api.devnet.solana.com
+          WALLET_ADDRESS: 5YqFgwq43PkX1mgWWBYjfDpsK1UvuarQF9mfvD8pzQ6x
+          SFR_MINT: 4R6AvSkofsCbuhpaym6jRtsSctScRLxYv8GDr2QkbwPe
+        run: python3 scripts/check-devnet-wallet.py
