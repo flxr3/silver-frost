@@ -12,6 +12,7 @@
 - Decimals: 6
 - Mint authority: reported revoked
 - Freeze authority: reported revoked
+- Metadata: mutable; metadata update authority remains configured
 
 [Solana Explorer — Devnet mint](https://explorer.solana.com/address/4R6AvSkofsCbuhpaym6jRtsSctScRLxYv8GDr2QkbwPe?cluster=devnet)
 
@@ -34,6 +35,6 @@ No founder vesting promise should be inferred from the 10% proposal. Any future 
 
 ## Mainnet caution
 
-The Devnet mint is not a Mainnet asset and cannot be converted into one. A future Mainnet mint would be a separate on-chain asset. Its supply, decimals, metadata, authority settings and allocation process must be verified and disclosed independently before any public launch.
+The metadata is currently mutable, so its configured metadata authority may be able to update token metadata. This is separate from mint and freeze authority. The Devnet mint is not a Mainnet asset and cannot be converted into one. A future Mainnet mint would be a separate on-chain asset. Its supply, decimals, metadata, authority settings and allocation process must be verified and disclosed independently before any public launch.
 
 No Mainnet launch, token sale or liquidity pool is currently announced. Devnet tokens have no monetary value.
