@@ -7,9 +7,10 @@ MINT="4R6AvSkofsCbuhpaym6jRtsSctScRLxYv8GDr2QkbwPe"
 RPC_URL="https://api.devnet.solana.com"
 EXPECTED_OWNER="TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA"
 
+payload="$(jq -cn --arg mint "$MINT" '{jsonrpc:"2.0",id:1,method:"getAccountInfo",params:[$mint,{encoding:"jsonParsed",commitment:"finalized"}]}')"
 response="$(curl --silent --show-error --fail \
   -H 'Content-Type: application/json' \
-  --data-binary "{\\"jsonrpc\\":\\"2.0\\",\\"id\\":1,\\"method\\":\\"getAccountInfo\\",\\"params\\":[\\"$MINT\\",{\\"encoding\\":\\"jsonParsed\\",\\"commitment\\":\\"finalized\\"}]}" \
+  --data-binary "$payload" \
   "$RPC_URL")"
 
 if ! echo "$response" | jq -e '.result.value != null' >/dev/null; then
@@ -25,16 +26,16 @@ echo
 echo "$response" | jq -r '
   .result.value as $account |
   $account.data.parsed.info as $mint |
-  "RPC slot: (.result.context.slot)",
-  "Account owner/program: ($account.owner)",
-  "Account data size: ($account.space) bytes",
-  "Account type: ($account.data.parsed.type)",
-  "Initialized: ($mint.isInitialized)",
-  "Supply (base units): ($mint.supply)",
-  "Decimals: ($mint.decimals)",
-  "Supply (SFR): (($mint.supply | tonumber) / (pow(10; $mint.decimals)))",
-  "Mint authority: ($mint.mintAuthority // "None")",
-  "Freeze authority: ($mint.freezeAuthority // "None")"
+  "RPC slot: \\(.result.context.slot)",
+  "Account owner/program: \\($account.owner)",
+  "Account data size: \\($account.space) bytes",
+  "Account type: \\($account.data.parsed.type)",
+  "Initialized: \\($mint.isInitialized)",
+  "Supply (base units): \\($mint.supply)",
+  "Decimals: \\($mint.decimals)",
+  "Supply (SFR): \\(($mint.supply | tonumber) / (pow(10; $mint.decimals)))",
+  "Mint authority: \\($mint.mintAuthority // "None")",
+  "Freeze authority: \\($mint.freezeAuthority // "None")"
 '
 
 owner="$(echo "$response" | jq -r '.result.value.owner')"
