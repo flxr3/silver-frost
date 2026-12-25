@@ -153,9 +153,30 @@ def main():
         "stage": "metadata checks complete; retrieving largest token accounts"
     }, indent=2), flush=True)
 
-    largest = rpc("getTokenLargestAccounts", [MINT, {"commitment": "finalized"}])["value"]
-    addresses = [entry["address"] for entry in largest]
-    accounts = rpc("getMultipleAccounts", [addresses, {"encoding": "jsonParsed", "commitment": "finalized"}])["value"]
+    try:
+        largest = rpc("getTokenLargestAccounts", [MINT, {"commitment": "finalized"}])["value"]
+        addresses = [entry["address"] for entry in largest]
+        accounts = rpc("getMultipleAccounts", [addresses, {"encoding": "jsonParsed", "commitment": "finalized"}])["value"]
+    except urllib.error.HTTPError as exc:
+        if exc.code != 429:
+            raise
+        print(json.dumps({
+            "cluster": "Solana Devnet",
+            "commitment": "finalized",
+            "mint": MINT,
+            "supply_sfr": supply / (10 ** decimals),
+            "metadata": {**parsed, "update_authority": update_authority, "mint": metadata_mint},
+            "metadata_checks": {**checks, "metadata_is_mutable": parsed["is_mutable"]},
+            "holder_snapshot_status": "unavailable: public RPC rate limited (HTTP 429)",
+            "largest_token_accounts": None,
+            "scope_note": "Metadata checks completed. Holder distribution was not verified because the public Devnet RPC rate-limited the largest-account request."
+        }, indent=2))
+        for name, passed in checks.items():
+            print(f"{'PASS' if passed else 'FAIL'}: {name}")
+        print("WARNING: holder snapshot unavailable due to public RPC rate limit; no holder-distribution conclusion is made.")
+        if any(not passed for passed in checks.values()):
+            raise SystemExit("Metadata verification failed.")
+        raise SystemExit(0)
     holders = []
     for entry, account in zip(largest, accounts):
         if account is None:
