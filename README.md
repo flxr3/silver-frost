@@ -23,6 +23,8 @@ The 100 million allocation is a proposal only. It is not evidence that balances 
 - [Risk and safety disclosure](RISK-DISCLOSURE.md)
 - [Security reporting policy](SECURITY.md)
 - [Ready-to-use social updates](SOCIAL-POSTS.md)
+- [Community guidelines](COMMUNITY-GUIDELINES.md)
+- [Staged project roadmap](ROADMAP.md)
 
 ## Important
 
