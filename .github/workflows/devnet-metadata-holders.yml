@@ -1,0 +1,24 @@
+name: Silver Frost metadata and holder snapshot
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "41 16 * * 1"
+  push:
+    paths:
+      - "scripts/audit-devnet-metadata-holders.py"
+      - ".github/workflows/devnet-metadata-holders.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  audit:
+    name: Read-only metadata and largest-account audit
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+      - name: Inspect metadata and largest token accounts
+        run: python3 scripts/audit-devnet-metadata-holders.py
