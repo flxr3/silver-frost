@@ -25,3 +25,11 @@ https://explorer.solana.com/address/4R6AvSkofsCbuhpaym6jRtsSctScRLxYv8GDr2QkbwPe
 We're building Silver Frost carefully: clear information, open progress updates and no promises of returns. The current SFR token is on Solana Devnet for testing only. Mainnet and trading are not live.
 
 Follow: https://x.com/SilverFrostSFR
+
+## New project resources update
+
+We've expanded the Silver Frost project resources with community guidelines, a staged roadmap and a Devnet verification checklist.
+
+SFR remains a Solana Devnet test token only. No Mainnet launch, sale or liquidity pool is live.
+
+Website: https://flxr3.github.io/silver-frost/
