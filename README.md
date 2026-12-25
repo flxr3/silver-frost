@@ -26,6 +26,7 @@ The 100 million allocation is a proposal only. It is not evidence that balances 
 - [Community guidelines](COMMUNITY-GUIDELINES.md)
 - [Staged project roadmap](ROADMAP.md)
 - [Devnet on-chain verification checklist](DEVNET-VERIFICATION.md)
+- [Project changelog](CHANGELOG.md)
 
 ## Important
 
