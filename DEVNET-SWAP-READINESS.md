@@ -38,3 +38,15 @@ It does not request a private key, connect to a wallet, sign, transfer, mint, cr
 No pool creation or liquidity deposit is performed automatically. Before any transaction, the wallet owner must inspect the network, program ID, mint addresses, token amounts, initial price, fees, and transaction details in their own wallet. Never share a recovery phrase or private key.
 
 **Mainnet remains out of scope.** Devnet tokens have no real-world value, and a Devnet pool does not create a Mainnet listing or market.
+
+
+## Latest wallet balance snapshot
+
+A read-only finalized RPC check completed successfully on 2026-12-25:
+- Devnet SOL: **0.43679215 SOL**
+- SFR held by the documented wallet: **100,000,000 SFR**
+- SFR token account: `9PcTqVxApkAqKDdQ5D4da8YiBcRxUwGw4hhb241YT2xY`
+
+[Successful balance-check workflow run](https://github.com/flxr3/silver-frost/actions/runs/51817918712).
+
+This is a point-in-time balance snapshot, not a pool readiness approval. The check did not establish that a suitable Devnet quote-token mint or Raydium Devnet pool program is available, and it did not test a pool-creation transaction. No tokens or SOL were moved.
