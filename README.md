@@ -21,6 +21,8 @@ The 100 million allocation is a proposal only. It is not evidence that balances 
 - [Tokenomics and proposed allocation](TOKENOMICS.md)
 - [Mainnet and liquidity readiness plan](LAUNCH-PLAN.md)
 - [Risk and safety disclosure](RISK-DISCLOSURE.md)
+- [Security reporting policy](SECURITY.md)
+- [Ready-to-use social updates](SOCIAL-POSTS.md)
 
 ## Important
 
