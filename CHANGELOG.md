@@ -51,3 +51,10 @@ For on-chain verification, use the [Devnet verification checklist](DEVNET-VERIFI
 - Added MAINNET-READINESS.md with a zero-budget preparation plan, proposed distribution disclosure requirements, liquidity cost reality, and explicit approval gates.
 - Updated the launch plan and roadmap to mark the successful finalized Devnet RPC verification complete.
 - No Mainnet mint, liquidity pool, token transfer, or paid service was created or authorized.
+
+
+## 2026-12-25 — Distribution and treasury safeguards
+
+- Added a draft community distribution policy that prohibits paid claims and promises, requires published rules and sets fairness, privacy and approval gates.
+- Added a proposed treasury-control framework covering multisig design, role separation, spending approvals, public reporting and founder-allocation disclosure.
+- Both documents are planning proposals only; no distribution campaign, treasury, wallet, Mainnet activity or spending was activated.
