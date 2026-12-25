@@ -19,6 +19,8 @@ This file records public project-documentation changes. It is not an on-chain tr
 - Clarified that metadata remains mutable and is separate from mint and freeze authority settings.
 - Updated the roadmap section to distinguish Devnet foundation work from future, unapproved stages.
 
+- Published a dated Devnet mint-account decoding snapshot, explicitly distinguishing decoded historical data from a live RPC check.
+
 ## Current status
 
 - Network: Solana Devnet
