@@ -1,0 +1,95 @@
+name: Silver Frost Devnet mint verification
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "23 16 * * *"
+  push:
+    paths:
+      - ".github/workflows/devnet-verify.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  verify-mint:
+    name: Read-only Solana Devnet RPC check
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    steps:
+      - name: Query and validate mint account
+        env:
+          RPC_URL: https://api.devnet.solana.com
+          MINT_ADDRESS: 4R6AvSkofsCbuhpaym6jRtsSctScRLxYv8GDr2QkbwPe
+          EXPECTED_RAW_SUPPLY: "100000000000000"
+          EXPECTED_DECIMALS: "6"
+        run: |
+          python3 - <<'PY'
+          import json
+          import os
+          import sys
+          import urllib.request
+
+          payload = {
+              "jsonrpc": "2.0",
+              "id": 1,
+              "method": "getAccountInfo",
+              "params": [
+                  os.environ["MINT_ADDRESS"],
+                  {"encoding": "jsonParsed", "commitment": "finalized"}
+              ]
+          }
+          request = urllib.request.Request(
+              os.environ["RPC_URL"],
+              data=json.dumps(payload).encode(),
+              headers={"Content-Type": "application/json"},
+              method="POST"
+          )
+          try:
+              with urllib.request.urlopen(request, timeout=20) as response:
+                  rpc = json.load(response)
+          except Exception as exc:
+              print(f"RPC request failed: {exc}", file=sys.stderr)
+              sys.exit(1)
+
+          if "error" in rpc:
+              print(json.dumps(rpc["error"], indent=2), file=sys.stderr)
+              sys.exit(1)
+
+          value = (rpc.get("result") or {}).get("value")
+          if value is None:
+              print("Mint account does not exist on Devnet.", file=sys.stderr)
+              sys.exit(1)
+
+          parsed = (((value.get("data") or {}).get("parsed") or {}))
+          info = parsed.get("info") or {}
+          result = {
+              "cluster": "Solana Devnet",
+              "mint": os.environ["MINT_ADDRESS"],
+              "owner_program": value.get("owner"),
+              "account_type": parsed.get("type"),
+              "supply_raw": info.get("supply"),
+              "decimals": info.get("decimals"),
+              "mint_authority": info.get("mintAuthority"),
+              "freeze_authority": info.get("freezeAuthority"),
+              "is_initialized": info.get("isInitialized"),
+              "commitment": "finalized"
+          }
+          print(json.dumps(result, indent=2))
+
+          checks = {
+              "account type is mint": parsed.get("type") == "mint",
+              "raw supply matches 100M at 6 decimals": str(info.get("supply")) == os.environ["EXPECTED_RAW_SUPPLY"],
+              "decimals match": str(info.get("decimals")) == os.environ["EXPECTED_DECIMALS"],
+              "mint authority is revoked": info.get("mintAuthority") is None,
+              "freeze authority is revoked": info.get("freezeAuthority") is None,
+              "mint is initialized": info.get("isInitialized") is True,
+          }
+          failed = [name for name, passed in checks.items() if not passed]
+          for name, passed in checks.items():
+              print(f"{'PASS' if passed else 'FAIL'}: {name}")
+          if failed:
+              print("Verification failed: " + "; ".join(failed), file=sys.stderr)
+              sys.exit(1)
+          print("SUCCESS: live Devnet mint checks passed.")
+          PY
