@@ -58,3 +58,11 @@ For on-chain verification, use the [Devnet verification checklist](DEVNET-VERIFI
 - Added a draft community distribution policy that prohibits paid claims and promises, requires published rules and sets fairness, privacy and approval gates.
 - Added a proposed treasury-control framework covering multisig design, role separation, spending approvals, public reporting and founder-allocation disclosure.
 - Both documents are planning proposals only; no distribution campaign, treasury, wallet, Mainnet activity or spending was activated.
+
+
+## 2026-12-25 — Verification script hardening
+
+- Hardened the local read-only verifier to check the mint account type, classic SPL Token Program owner, initialization state, supply, decimals, mint authority and freeze authority.
+- Changed the local verifier to exit unsuccessfully when any expected value differs, rather than only printing a warning.
+- Updated the GitHub Actions workflow to check the token program owner and run when the verifier script changes.
+- These are verification-only changes; no wallet connection, signing, token transfer or on-chain modification was performed.
