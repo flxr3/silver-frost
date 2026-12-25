@@ -34,8 +34,28 @@ The classic SPL Token Mint account layout stores a mint-authority option, supply
 - [Solana mint account fields](https://solana.com/developers/docs/tokens)
 - [Solana authority revocation documentation](https://solana.com/developers/docs/tokens/basics/set-authority)
 
-## Remaining verification
+## Live Devnet RPC verification
 
-For a current independent confirmation, query the Devnet RPC using `getAccountInfo` with `jsonParsed` encoding, or inspect the mint on Solana Explorer with Devnet selected. Confirm the current supply, decimals, mint authority and freeze authority. Also inspect the metadata account separately to confirm its current update authority and mutability.
+**Verified at:** 2026-12-25 16:35:43 UTC  
+**Method:** Solana Devnet JSON-RPC `getAccountInfo`, `jsonParsed` encoding, `finalized` commitment  
+**Automation:** [GitHub Actions run #51815462153](https://github.com/flxr3/silver-frost/actions/runs/51815462153)
+
+The automated read-only RPC request returned the following current account values:
+
+| Field | Live RPC result |
+|---|---|
+| Account type | `mint` |
+| Owner program | `TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA` (classic SPL Token Program) |
+| Raw supply | `100000000000000` |
+| UI supply | 100,000,000 SFR |
+| Decimals | 6 |
+| Mint authority | `null` (absent) |
+| Freeze authority | `null` (absent) |
+| Initialized | `true` |
+
+All six automated assertions passed: mint account type, expected raw supply, decimals, absent mint authority, absent freeze authority and initialized state. This is a read-only account-state check, not an audit, legal review, or proof of holder distribution, metadata immutability, market value or liquidity. The scheduled workflow is intended to repeat this check; consult the [workflow history](https://github.com/flxr3/silver-frost/actions/workflows/devnet-verify.yml) for later runs.
+
+
+The live RPC check above confirms the mint account fields at the stated timestamp. Future readers should consult the workflow history for the most recent automated result. Metadata remains a separate account and its update authority/mutability must be checked independently.
 
 This snapshot does not establish holder distribution, project ownership of wallets, market value, liquidity, exchange support, legal compliance or audit status. The SFR mint remains Devnet-only and Devnet tokens have no monetary value.
