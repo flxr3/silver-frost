@@ -72,3 +72,10 @@ For on-chain verification, use the [Devnet verification checklist](DEVNET-VERIFI
 - Added an incident response procedure for suspected compromise, impersonation and scam activity.
 - Added a privacy and data-minimization notice explaining the current informational website and requiring a separate review before any future data collection.
 - Linked both documents from the public README and website resources.
+
+
+## 2026-12-25 — Metadata and largest-holder review
+
+- Added a read-only Devnet audit for the Metaplex metadata account, update authority, mutability flag, and up to 20 largest token accounts.
+- Documented the limits of largest-account data: it is not a complete holder census or proof of beneficial ownership or allocation.
+- Added a weekly/manual GitHub Actions workflow; no wallet signatures, token transfers, or authority changes are performed.
