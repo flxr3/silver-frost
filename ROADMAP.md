@@ -7,7 +7,7 @@ This roadmap describes work stages, not guaranteed delivery dates. No stage impl
 - [x] Publish the project website and public repository.
 - [x] Publish the initial project overview, tokenomics proposal and risk disclosures.
 - [x] Publish wallet-safety and security-reporting guidance.
-- [ ] Independently verify the Devnet mint configuration and authority status.
+- [x] Independently verify the Devnet mint configuration and authority status with finalized Devnet RPC; all six automated checks passed on 2026-12-25.
 - [ ] Test the website and documentation on desktop and mobile.
 
 ## Stage 2 — Transparency and community
@@ -19,7 +19,7 @@ This roadmap describes work stages, not guaranteed delivery dates. No stage impl
 - [ ] Document any future treasury or vesting design before implementation.
 
 ## Stage 3 — Mainnet readiness review
-This stage is **not authorized or scheduled**. It can begin only after the project owner explicitly approves moving beyond Devnet and the required resources and reviews are available.
+See [MAINNET-READINESS.md](MAINNET-READINESS.md) for the detailed preparation checklist. This stage is **not authorized or scheduled**. It can begin only after the project owner explicitly approves moving beyond Devnet and the required resources and reviews are available.
 
 - [ ] Decide whether a separate Mainnet token is appropriate.
 - [ ] Review legal, tax, regulatory and consumer-disclosure obligations.
