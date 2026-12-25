@@ -5,6 +5,8 @@ import json
 import os
 import struct
 import sys
+import time
+import urllib.error
 import urllib.request
 
 RPC_URL = "https://api.devnet.solana.com"
@@ -20,12 +22,31 @@ EXPECTED_DECIMALS = 6
 def rpc(method, params):
     body = json.dumps({"jsonrpc": "2.0", "id": 1, "method": method, "params": params}).encode()
     req = urllib.request.Request(RPC_URL, data=body,
-        headers={"Content-Type": "application/json"}, method="POST")
-    with urllib.request.urlopen(req, timeout=25) as response:
-        result = json.load(response)
-    if "error" in result:
-        raise RuntimeError(f"{method} RPC error: {result['error']}")
-    return result["result"]
+        headers={
+            "Content-Type": "application/json",
+            "User-Agent": "SilverFrost-ReadOnly-Devnet-Audit/1.0",
+        }, method="POST")
+    for attempt in range(6):
+        try:
+            with urllib.request.urlopen(req, timeout=25) as response:
+                result = json.load(response)
+            if "error" in result:
+                raise RuntimeError(f"{method} RPC error: {result['error']}")
+            return result["result"]
+        except urllib.error.HTTPError as exc:
+            if exc.code != 429 or attempt == 5:
+                raise
+            retry_after = exc.headers.get("Retry-After")
+            delay = min(20, int(retry_after)) if retry_after and retry_after.isdigit() else min(16, 2 ** attempt)
+            print(f"RPC rate limit (HTTP 429) for {method}; retry {attempt + 1}/5 in {delay}s.", file=sys.stderr)
+            time.sleep(delay)
+        except (TimeoutError, urllib.error.URLError) as exc:
+            if attempt == 5:
+                raise
+            delay = min(16, 2 ** attempt)
+            print(f"RPC connection issue for {method}; retry {attempt + 1}/5 in {delay}s: {exc}", file=sys.stderr)
+            time.sleep(delay)
+    raise RuntimeError(f"{method} RPC request exhausted retries")
 
 
 def read_string(data, offset):
@@ -120,6 +141,17 @@ def main():
         "metadata mint matches SFR mint": metadata_mint == MINT,
         "metadata update authority matches documented wallet": update_authority == EXPECTED_UPDATE_AUTHORITY,
     }
+    print(json.dumps({
+        "cluster": "Solana Devnet",
+        "commitment": "finalized",
+        "mint": MINT,
+        "supply_raw": supply,
+        "supply_sfr": supply / (10 ** decimals),
+        "decimals": decimals,
+        "metadata": {**parsed, "update_authority": update_authority, "mint": metadata_mint},
+        "metadata_checks": {**checks, "metadata_is_mutable": parsed["is_mutable"]},
+        "stage": "metadata checks complete; retrieving largest token accounts"
+    }, indent=2), flush=True)
 
     largest = rpc("getTokenLargestAccounts", [MINT, {"commitment": "finalized"}])["value"]
     addresses = [entry["address"] for entry in largest]
