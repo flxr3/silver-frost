@@ -6,6 +6,7 @@ The repository includes a read-only script that asks Solana's official Devnet RP
 
 - The mint account exists on Devnet.
 - The current account owner/program and account data size.
+- The account is owned by the classic SPL Token Program.
 - Initialization state, raw supply and decimals.
 - Current mint authority and freeze authority.
 - Whether those values match the documented expectations.
@@ -36,7 +37,7 @@ The script queries `https://api.devnet.solana.com` using `getAccountInfo`, `json
 - Mint authority: None
 - Freeze authority: None
 
-If the RPC output differs, stop and investigate. Do not change token settings to force a match. RPC services can rate-limit requests or be temporarily unavailable; an RPC error is not evidence that the mint is invalid.
+The script exits with a failure status if the account type, token program owner, initialization state, supply, decimals or either authority differs from the expected values. If it fails, stop and investigate. Do not change token settings to force a match. RPC services can rate-limit requests or be temporarily unavailable; an RPC error is not evidence that the mint is invalid.
 
 ## Scope and safety
 
