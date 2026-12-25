@@ -22,6 +22,7 @@ The 100 million allocation is a proposal only. It is not evidence that balances 
 ## Documents
 
 - [Project overview](WHITEPAPER.md)
+- [Mainnet readiness and zero-budget preparation](MAINNET-READINESS.md)
 - [Tokenomics and proposed allocation](TOKENOMICS.md)
 - [Mainnet and liquidity readiness plan](LAUNCH-PLAN.md)
 - [Risk and safety disclosure](RISK-DISCLOSURE.md)
