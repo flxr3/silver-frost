@@ -31,8 +31,7 @@ The 100 million allocation is a proposal only. It is not evidence that balances 
 - [Mainnet and liquidity readiness plan](LAUNCH-PLAN.md)
 - [Risk and safety disclosure](RISK-DISCLOSURE.md)
 - [Security reporting policy](SECURITY.md)
-- [Community distribution policy (draft; no campaign active)](COMMUNITY-DISTRIBUTION-POLICY.md)
-- [Treasury controls (proposed; not activated)](TREASURY-CONTROLS.md)
+- [Metadata and largest-holder snapshot (automated, partial)](METADATA-HOLDERS.md)
 - [Ready-to-use social updates](SOCIAL-POSTS.md)
 - [Community guidelines](COMMUNITY-GUIDELINES.md)
 - [Staged project roadmap](ROADMAP.md)
@@ -40,7 +39,8 @@ The 100 million allocation is a proposal only. It is not evidence that balances 
 - [Project changelog](CHANGELOG.md)
 - [Devnet on-chain status snapshot](ONCHAIN-STATUS.md)
 - [How to verify SFR on Devnet](VERIFYING.md)
-- [Read-only verification script](scripts/verify-devnet.sh)
+- [Read-only mint verification script](scripts/verify-devnet.sh)
+- [Read-only metadata and holder snapshot script](scripts/audit-devnet-metadata-holders.py)
 
 ## Important
 
