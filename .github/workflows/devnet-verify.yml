@@ -7,6 +7,7 @@ on:
   push:
     paths:
       - ".github/workflows/devnet-verify.yml"
+      - "scripts/verify-devnet.sh"
 
 permissions:
   contents: read
@@ -23,6 +24,7 @@ jobs:
           MINT_ADDRESS: 4R6AvSkofsCbuhpaym6jRtsSctScRLxYv8GDr2QkbwPe
           EXPECTED_RAW_SUPPLY: "100000000000000"
           EXPECTED_DECIMALS: "6"
+          EXPECTED_OWNER: "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA"
         run: |
           python3 - <<'PY'
           import json
@@ -79,6 +81,7 @@ jobs:
 
           checks = {
               "account type is mint": parsed.get("type") == "mint",
+              "owner is classic SPL Token Program": value.get("owner") == os.environ["EXPECTED_OWNER"],
               "raw supply matches 100M at 6 decimals": str(info.get("supply")) == os.environ["EXPECTED_RAW_SUPPLY"],
               "decimals match": str(info.get("decimals")) == os.environ["EXPECTED_DECIMALS"],
               "mint authority is revoked": info.get("mintAuthority") is None,
