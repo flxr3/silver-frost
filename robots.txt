@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://flxr3.github.io/silver-frost/sitemap.xml
