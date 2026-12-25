@@ -9,7 +9,11 @@ import urllib.request
 
 RPC_URL = os.getenv("RPC_URL", "https://api.devnet.solana.com")
 WALLET = os.getenv("WALLET_ADDRESS", "5YqFgwq43PkX1mgWWBYjfDpsK1UvuarQF9mfvD8pzQ6x")
-MINT = os.getenv("SFR_MINT", "4R6AvSkofsCbuhpaym6jRtsSctScRLxYv8GDr2QkbwPe")\nRAYDIUM_PROGRAMS = {\n    "Raydium CPMM (Devnet)": "DRaycpLY18LhpbydsBWbVJtxpNv9oXPgjRSfpF2bWpYb",\n    "Raydium CLMM (Devnet)": "DRayAUgENGQBKVaX8owNhgzkEDyoHTGVEGHVJT1E9pfH",\n}
+MINT = os.getenv("SFR_MINT", "4R6AvSkofsCbuhpaym6jRtsSctScRLxYv8GDr2QkbwPe")
+RAYDIUM_PROGRAMS = {
+    "Raydium CPMM (Devnet)": "DRaycpLY18LhpbydsBWbVJtxpNv9oXPgjRSfpF2bWpYb",
+    "Raydium CLMM (Devnet)": "DRayAUgENGQBKVaX8owNhgzkEDyoHTGVEGHVJT1E9pfH",
+}\nRAYDIUM_PROGRAMS = {\n    "Raydium CPMM (Devnet)": "DRaycpLY18LhpbydsBWbVJtxpNv9oXPgjRSfpF2bWpYb",\n    "Raydium CLMM (Devnet)": "DRayAUgENGQBKVaX8owNhgzkEDyoHTGVEGHVJT1E9pfH",\n}
 
 def rpc(method, params):
     body = json.dumps({"jsonrpc": "2.0", "id": 1, "method": method, "params": params}).encode()
@@ -40,8 +44,14 @@ def main():
         raw = int(amount["amount"])
         total_raw += raw
         accounts.append({"token_account": item["pubkey"], "raw_amount": str(raw), "ui_amount": amount.get("uiAmountString")})
+    program_checks = {}
+    for name, address in RAYDIUM_PROGRAMS.items():
+        account = rpc("getAccountInfo", [address, {"encoding": "base64", "commitment": "finalized"}])
+        value = account.get("value")
+        program_checks[name] = {"program_id": address, "account_exists": value is not None, "executable": bool(value and value.get("executable")), "owner": value.get("owner") if value else None}
     result = {
         "cluster": "Solana Devnet",
+        "raydium_devnet_programs": program_checks,
         "wallet": WALLET,
         "sfr_mint": MINT,
         "rpc_slot_sol": sol.get("context", {}).get("slot"),
