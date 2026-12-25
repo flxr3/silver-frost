@@ -21,6 +21,8 @@ This file records public project-documentation changes. It is not an on-chain tr
 
 - Published a dated Devnet mint-account decoding snapshot, explicitly distinguishing decoded historical data from a live RPC check.
 
+- Added a read-only Devnet RPC verification script and instructions; it does not connect to a wallet or sign transactions.
+
 ## Current status
 
 - Network: Solana Devnet
