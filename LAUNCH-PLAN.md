@@ -11,11 +11,13 @@ This is a preparation checklist, not authorization to transact.
 - [x] Publish the Devnet mint and creation transaction links.
 - [x] Clearly disclose that Devnet tokens have no monetary value.
 - [x] Label the proposed allocation as a proposal, not actual distribution.
-- [ ] Independently verify the current mint account and both authority states from a trusted Solana RPC/Explorer source.
+- [x] Independently verify the current mint account and both authority states using a finalized Solana Devnet JSON-RPC request; all six workflow assertions passed on 2026-12-25. [View successful run](https://github.com/flxr3/silver-frost/actions/runs/51815462153).
 - [ ] Confirm the metadata update authority and whether metadata mutability remains enabled.
 - [ ] Publish a wallet-address schedule only after each address and its control are independently verified.
 
 ## Stage 1 — Design before Mainnet
+
+A detailed no-spend preparation checklist is available in [MAINNET-READINESS.md](MAINNET-READINESS.md). Work in this stage is documentation and planning only; it does not authorize a deployment or transaction.
 
 - [ ] Decide whether a Mainnet token is actually appropriate after legal and technical review.
 - [ ] Obtain qualified legal advice on token distribution, marketing, consumer protection, sanctions, tax and any applicable securities or commodities rules.
@@ -73,3 +75,8 @@ References:
 - Never claim an audit, legal clearance, listing, partnership or utility exists unless it is independently documented.
 
 **Current state:** Stage 0 preparation. Mainnet and Raydium actions are not authorized and cannot be completed on a $0 budget.
+
+
+## Budget reality at $0
+
+A $0 budget is sufficient for documentation, community education, public repository maintenance and read-only Devnet checks using available free resources. It is not sufficient to fund a responsible Mainnet token deployment and a real liquidity pool. Pool creation requires funded accounts, network fees and token/SOL liquidity. Raydium's current published CPMM fee is 0.15 SOL plus rent and network fees; the initial token/SOL deposit is additional. CLMM has no separate Raydium pool creation fee in the current fee table, but account rent, network fees and liquidity/position funding still apply. Re-check official fee documentation before any future decision.
