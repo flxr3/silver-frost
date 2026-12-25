@@ -25,6 +25,8 @@ The 100 million allocation is a proposal only. It is not evidence that balances 
 - [Mainnet readiness and zero-budget preparation](MAINNET-READINESS.md)
 - [Community distribution policy (draft; no campaign active)](COMMUNITY-DISTRIBUTION-POLICY.md)
 - [Treasury controls (proposed; not activated)](TREASURY-CONTROLS.md)
+- [Incident response plan (proposed)](INCIDENT-RESPONSE.md)
+- [Privacy and data-minimization notice](PRIVACY.md)
 - [Tokenomics and proposed allocation](TOKENOMICS.md)
 - [Mainnet and liquidity readiness plan](LAUNCH-PLAN.md)
 - [Risk and safety disclosure](RISK-DISCLOSURE.md)
