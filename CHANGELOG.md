@@ -79,3 +79,10 @@ For on-chain verification, use the [Devnet verification checklist](DEVNET-VERIFI
 - Added a read-only Devnet audit for the Metaplex metadata account, update authority, mutability flag, and up to 20 largest token accounts.
 - Documented the limits of largest-account data: it is not a complete holder census or proof of beneficial ownership or allocation.
 - Added a weekly/manual GitHub Actions workflow; no wallet signatures, token transfers, or authority changes are performed.
+
+
+## 2026-12-25 — Separate metadata and holder outcomes
+
+- Recorded the successful finalized-RPC metadata decode: SFR name/symbol/mint association, documented update authority, and mutable metadata flag.
+- Recorded that the public Devnet RPC rate-limited largest-token-account requests; holder distribution remains unverified.
+- Updated the audit script to report metadata results separately and explicitly mark a rate-limited holder snapshot unavailable.
