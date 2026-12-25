@@ -28,6 +28,8 @@ The 100 million allocation is a proposal only. It is not evidence that balances 
 - [Devnet on-chain verification checklist](DEVNET-VERIFICATION.md)
 - [Project changelog](CHANGELOG.md)
 - [Devnet on-chain status snapshot](ONCHAIN-STATUS.md)
+- [How to verify SFR on Devnet](VERIFYING.md)
+- [Read-only verification script](scripts/verify-devnet.sh)
 
 ## Important
 
