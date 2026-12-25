@@ -27,3 +27,16 @@ The documented metadata update authority is `5YqFgwq43PkX1mgWWBYjfDpsK1UvuarQF9m
 [Metadata and holder snapshot workflow](https://github.com/flxr3/silver-frost/actions/workflows/devnet-metadata-holders.yml)
 
 The workflow can be run manually and is scheduled weekly. Its logs contain public on-chain addresses and balances. Treat the output as a dated snapshot, not a permanent statement.
+
+
+## Observed Devnet result — 2026-12-25
+
+A finalized Devnet RPC run successfully decoded the Metaplex metadata account and confirmed:
+- name: Silver Frost;
+- symbol: SFR;
+- metadata mint matches the documented SFR mint;
+- update authority matches `5YqFgwq43PkX1mgWWBYjfDpsK1UvuarQF9mfvD8pzQ6x`;
+- `is_mutable = true`;
+- reported mint supply: 100,000,000 SFR at 6 decimals.
+
+The same run could not retrieve the largest token accounts because the public Devnet RPC returned HTTP 429 rate limits, including after retries. Therefore **holder distribution remains unverified**. The workflow was adjusted to report this as a partial result rather than treating a metadata success as a completed holder audit. See [audit workflow history](https://github.com/flxr3/silver-frost/actions/workflows/devnet-metadata-holders.yml).
