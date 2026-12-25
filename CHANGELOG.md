@@ -1,0 +1,34 @@
+# Silver Frost Changelog
+
+This file records public project-documentation changes. It is not an on-chain transaction ledger and does not imply that proposed token allocations have been distributed.
+
+## 2026-12-25
+
+### Project documentation
+- Published the project overview, tokenomics proposal, launch-readiness plan and risk disclosure.
+- Added a security reporting policy and wallet-safety guidance.
+- Added community guidelines for respectful participation and scam prevention.
+- Added a staged roadmap that clearly marks Mainnet and liquidity work as unapproved and unscheduled.
+- Added a Devnet on-chain verification checklist.
+- Added social post templates for accurate project updates.
+
+### Website
+- Added project-document links and social-sharing metadata.
+- Clarified that the current SFR mint is on Solana Devnet only.
+- Clarified that the 100 million allocation is a proposal, not proof of wallet distribution.
+- Clarified that metadata remains mutable and is separate from mint and freeze authority settings.
+- Updated the roadmap section to distinguish Devnet foundation work from future, unapproved stages.
+
+## Current status
+
+- Network: Solana Devnet
+- Mint: `4R6AvSkofsCbuhpaym6jRtsSctScRLxYv8GDr2QkbwPe`
+- Recorded supply: 100,000,000 SFR
+- Decimals: 6
+- Mainnet mint: none announced
+- Liquidity pool: none announced
+- Public sale: none announced
+- Allocation: proposal only
+- Budget: $0; no spending authorized
+
+For on-chain verification, use the [Devnet verification checklist](DEVNET-VERIFICATION.md) and verify the current account state directly on Solana Explorer. Do not treat this changelog as proof of authority settings, holder balances, audit status or deployment status.
