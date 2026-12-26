@@ -60,8 +60,10 @@ function App() {
     const tokenBalance = tokenAccounts.value.reduce((sum, account) => {
       return sum + Number(account.account.data.parsed.info.tokenAmount.uiAmountString || 0);
     }, 0);
-    setSol(lamports / 1e9);
+    const solBalance = lamports / 1e9;
+    setSol(solBalance);
     setSfr(tokenBalance);
+    return { solBalance, sfrBalance: tokenBalance };
   }
 
   async function connect() {
@@ -91,6 +93,7 @@ function App() {
     try {
       if (!wallet) throw new Error("Connect Phantom first.");
       if (sol === null || sfr === null) throw new Error("Refresh wallet balances before continuing.");
+      setBusy(true);
 
       const provider = phantomProvider();
       const owner = new PublicKey(wallet);
@@ -121,7 +124,10 @@ function App() {
       const sfrUi = Number(sfrAmount);
       const solUi = Number(solAmount);
       if (!Number.isFinite(sfrUi) || !Number.isFinite(solUi)) throw new Error("Enter valid deposit amounts.");
-      if (sfrUi > sfr || solUi > sol) throw new Error("Your current Devnet wallet balance is below one or both deposit amounts.");
+      const freshBalances = await readBalances(owner, connection);
+      if (sfrUi > freshBalances.sfrBalance || solUi > freshBalances.solBalance) {
+        throw new Error("Your refreshed Devnet wallet balance is below one or both deposit amounts.");
+      }
 
       const confirmed = window.confirm(
         "Create a real on-chain DEVNET pool with " + format(sfrUi) +
@@ -131,7 +137,6 @@ function App() {
       );
       if (!confirmed) return;
 
-      setBusy(true);
       setStatus("Preparing the Devnet CPMM transaction. No funds move until Phantom approval.");
       const feeConfigs = await raydium.api.getCpmmConfigs();
       const feeConfig = feeConfigs.find((config) => config.index === 0);
