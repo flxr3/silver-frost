@@ -1,0 +1,63 @@
+name: Deploy Silver Frost site and Devnet pool creator
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "index.html"
+      - "paper-trading.html"
+      - "robots.txt"
+      - "sitemap.xml"
+      - "pool-creator/**"
+      - ".github/workflows/deploy-pool-creator-pages.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: github-pages
+  cancel-in-progress: true
+
+jobs:
+  build-and-deploy:
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Build pool creator
+        working-directory: pool-creator
+        run: |
+          npm install --no-audit --no-fund
+          npm run build -- --base=/silver-frost/pool-creator/
+
+      - name: Assemble complete Pages site
+        run: |
+          mkdir -p site/pool-creator
+          cp index.html paper-trading.html robots.txt sitemap.xml site/
+          cp -R pool-creator/dist/. site/pool-creator/
+          # Preserve the existing published pages while excluding source/build internals.
+          find . -maxdepth 1 -type f -name '*.md' -exec cp {} site/ \;
+
+      - name: Configure Pages
+        uses: actions/configure-pages@v5
+
+      - name: Upload Pages artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: site
+
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
