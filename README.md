@@ -4,7 +4,10 @@
 
 Official public project repository and website for Silver Frost.
 
-- Website: https://flxr3.github.io/silver-frost/\n- Paper-trading simulator (virtual balances only): https://flxr3.github.io/silver-frost/paper-trading.html\n- Devnet pool setup interface (wallet signature required; no pool exists yet): https://flxr3.github.io/silver-frost/pool-creator/\n- [Pool creator source and setup notes](POOL-CREATOR-README.md)
+- Website: https://flxr3.github.io/silver-frost/
+- Paper-trading simulator (virtual balances only): https://flxr3.github.io/silver-frost/paper-trading.html
+- Devnet pool setup interface (wallet signature required; no pool exists yet): https://flxr3.github.io/silver-frost/pool-creator/
+- [Pool creator source and setup notes](POOL-CREATOR-README.md)
 - X: https://x.com/SilverFrostSFR
 - Network: Solana Devnet only
 - Devnet mint: `4R6AvSkofsCbuhpaym6jRtsSctScRLxYv8GDr2QkbwPe`
