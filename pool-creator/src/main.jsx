@@ -12,7 +12,7 @@ import {
 import "./style.css";
 
 const RPC = "https://api.devnet.solana.com";
-const DEVNET_GENESIS = "EtWTRABZaYq6iMfeYKouRu166VU2xqa1";
+const DEVNET_GENESIS = "EtWTRABZaYq6iMfeYKouRu166VU2xqa1wcaWoxPkrZBG";
 const MINT = new PublicKey("4R6AvSkofsCbuhpaym6jRtsSctScRLxYv8GDr2QkbwPe");
 const SOL_MINT = NATIVE_MINT;
 
