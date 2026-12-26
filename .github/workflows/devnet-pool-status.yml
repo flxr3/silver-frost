@@ -1,0 +1,86 @@
+name: Silver Frost Devnet CPMM pool status
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "41 17 * * *"
+  push:
+    paths:
+      - ".github/workflows/devnet-pool-status.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  check-pool:
+    name: Read-only Devnet pool account check
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    steps:
+      - name: Check configured CPMM pool account
+        env:
+          RPC_URL: https://api.devnet.solana.com
+          POOL_ID: ${{ vars.SFR_CPMM_POOL_ID }}
+          CPMM_PROGRAM_ID: DRaycpLY18LhpbydsBWbVJtxpNv9oXPgjRSfpF2bWpYb
+        run: |
+          python3 - <<'PY'
+          import json
+          import os
+          import sys
+          import urllib.request
+
+          pool = os.environ.get("POOL_ID", "").strip()
+          if not pool:
+              print("PENDING: SFR_CPMM_POOL_ID is not configured.")
+              print("No pool address has been recorded; no pool is being claimed to exist.")
+              sys.exit(0)
+
+          payload = {
+              "jsonrpc": "2.0",
+              "id": 1,
+              "method": "getAccountInfo",
+              "params": [pool, {"encoding": "base64", "commitment": "finalized"}]
+          }
+          request = urllib.request.Request(
+              os.environ["RPC_URL"],
+              data=json.dumps(payload).encode(),
+              headers={"Content-Type": "application/json"},
+              method="POST"
+          )
+          try:
+              with urllib.request.urlopen(request, timeout=20) as response:
+                  rpc = json.load(response)
+          except Exception as exc:
+              print(f"Devnet RPC request failed: {exc}", file=sys.stderr)
+              sys.exit(1)
+
+          if "error" in rpc:
+              print(json.dumps(rpc["error"], indent=2), file=sys.stderr)
+              sys.exit(1)
+
+          account = (rpc.get("result") or {}).get("value")
+          if account is None:
+              print("FAIL: configured pool account does not exist on Devnet.", file=sys.stderr)
+              sys.exit(1)
+
+          owner = account.get("owner")
+          print(json.dumps({
+              "cluster": "Solana Devnet",
+              "pool_account": pool,
+              "owner_program": owner,
+              "lamports": account.get("lamports"),
+              "executable": account.get("executable"),
+              "data_length": len((account.get("data") or [""])[0]),
+              "commitment": "finalized"
+          }, indent=2))
+
+          if owner != os.environ["CPMM_PROGRAM_ID"]:
+              print("FAIL: account is not owned by the configured Raydium Devnet CPMM program.", file=sys.stderr)
+              sys.exit(1)
+          if account.get("executable") is True:
+              print("FAIL: configured pool address is executable; expected a pool state account.", file=sys.stderr)
+              sys.exit(1)
+
+          print("PASS: configured account exists at finalized commitment and is owned by Raydium Devnet CPMM.")
+          print("NOTE: this check does not decode pool state, verify SFR/SOL vaults, measure liquidity, or perform a swap.")
+          PY
