@@ -13,7 +13,7 @@ MINT = os.getenv("SFR_MINT", "4R6AvSkofsCbuhpaym6jRtsSctScRLxYv8GDr2QkbwPe")
 RAYDIUM_PROGRAMS = {
     "Raydium CPMM (Devnet)": "DRaycpLY18LhpbydsBWbVJtxpNv9oXPgjRSfpF2bWpYb",
     "Raydium CLMM (Devnet)": "DRayAUgENGQBKVaX8owNhgzkEDyoHTGVEGHVJT1E9pfH",
-}\nRAYDIUM_PROGRAMS = {\n    "Raydium CPMM (Devnet)": "DRaycpLY18LhpbydsBWbVJtxpNv9oXPgjRSfpF2bWpYb",\n    "Raydium CLMM (Devnet)": "DRayAUgENGQBKVaX8owNhgzkEDyoHTGVEGHVJT1E9pfH",\n}
+}
 
 def rpc(method, params):
     body = json.dumps({"jsonrpc": "2.0", "id": 1, "method": method, "params": params}).encode()
