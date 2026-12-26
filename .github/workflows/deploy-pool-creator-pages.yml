@@ -44,7 +44,7 @@ jobs:
 
       - name: Assemble complete Pages site
         run: |
-          mkdir -p site/pool-creator
+          mkdir -p site/pool-creator\n          touch site/.nojekyll
           cp index.html paper-trading.html robots.txt sitemap.xml site/
           cp -R pool-creator/dist/. site/pool-creator/
           # Preserve the existing published pages while excluding source/build internals.
