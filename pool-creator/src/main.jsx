@@ -3,12 +3,6 @@ import { createRoot } from "react-dom/client";
 import { Connection, PublicKey } from "@solana/web3.js";
 import { NATIVE_MINT } from "@solana/spl-token";
 import BN from "bn.js";
-import {
-  Raydium,
-  TxVersion,
-  DEVNET_PROGRAM_ID,
-  getCpmmPdaAmmConfigId,
-} from "@raydium-io/raydium-sdk-v2";
 import "./style.css";
 
 const RPC = "https://api.devnet.solana.com";
