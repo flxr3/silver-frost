@@ -1,6 +1,10 @@
 # Silver Frost Devnet Pool Creator
 
-This is a browser-side Raydium CPMM pool creator for the existing Silver Frost Devnet mint.\n\nHosted app: https://flxr3.github.io/silver-frost/pool-creator/\n\nThe GitHub Pages deployment workflow builds this app into the existing site under `/pool-creator/` and preserves the home page and paper-trading simulator.
+This is a browser-side Raydium CPMM pool creator for the existing Silver Frost Devnet mint.
+
+Hosted app: https://flxr3.github.io/silver-frost/pool-creator/
+
+The GitHub Pages deployment workflow builds this app into the existing site under `/pool-creator/` and preserves the home page and paper-trading simulator.
 
 ## Safety boundaries
 
