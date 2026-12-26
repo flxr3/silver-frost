@@ -4,7 +4,7 @@
 
 Official public project repository and website for Silver Frost.
 
-- Website: https://flxr3.github.io/silver-frost/
+- Website: https://flxr3.github.io/silver-frost/\n- Paper-trading simulator (virtual balances only): https://flxr3.github.io/silver-frost/paper-trading.html\n- Devnet pool setup interface (wallet signature required; no pool exists yet): https://flxr3.github.io/silver-frost/pool-creator/\n- [Pool creator source and setup notes](POOL-CREATOR-README.md)
 - X: https://x.com/SilverFrostSFR
 - Network: Solana Devnet only
 - Devnet mint: `4R6AvSkofsCbuhpaym6jRtsSctScRLxYv8GDr2QkbwPe`
@@ -15,7 +15,7 @@ Official public project repository and website for Silver Frost.
 
 The automated read-only Solana Devnet RPC verification workflow has passed. It checks the live mint account's type, supply, decimals, initialization state, mint authority and freeze authority. The badge above reflects the workflow's latest run; see [verification run history](https://github.com/flxr3/silver-frost/actions/workflows/devnet-verify.yml).
 
-Silver Frost is an early-stage community-token project concept. The token currently referenced by this repository is a **Devnet testing token**. It is not a Mainnet asset, is not offered for sale, and has no monetary value. There is no official Mainnet mint, Raydium pool, exchange listing, public sale, or guaranteed utility.
+Silver Frost is an early-stage community-token project concept. The token currently referenced by this repository is a **Devnet testing token**. It is not a Mainnet asset, is not offered for sale, and has no monetary value. There is no official Mainnet mint, Raydium pool, exchange listing, public sale, or guaranteed utility. A Devnet Raydium CPMM pool setup interface is published for testing, but no pool transaction has been signed or confirmed.
 
 The 100 million allocation is a proposal only. It is not evidence that balances have been distributed to the proposed categories or that wallets are controlled by the project.
 
