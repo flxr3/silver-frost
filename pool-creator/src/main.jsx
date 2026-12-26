@@ -98,7 +98,10 @@ function App() {
       const genesis = await connection.getGenesisHash();
       if (genesis !== DEVNET_GENESIS) throw new Error("RPC network check failed. No transaction was sent.");
 
-      setStatus("Loading Raydium tools…");\n      const { Raydium, TxVersion, DEVNET_PROGRAM_ID, getCpmmPdaAmmConfigId } =\n        await import("@raydium-io/raydium-sdk-v2");\n      const raydium = await Raydium.load({
+      setStatus("Loading Raydium tools…");
+      const { Raydium, TxVersion, DEVNET_PROGRAM_ID, getCpmmPdaAmmConfigId } =
+        await import("@raydium-io/raydium-sdk-v2");
+      const raydium = await Raydium.load({
         connection,
         owner,
         cluster: "devnet",
