@@ -1,0 +1,50 @@
+name: Silver Frost paper-trading safety check
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "53 16 * * *"
+  push:
+    paths:
+      - "paper-trading.html"
+      - ".github/workflows/paper-trading-check.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  check-simulator:
+    name: Validate simulator syntax and safety labels
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check embedded JavaScript syntax
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          import re
+          page = Path("paper-trading.html").read_text(encoding="utf-8")
+          scripts = re.findall(r"<script>(.*?)</script>", page, flags=re.S)
+          if len(scripts) != 1:
+              raise SystemExit(f"Expected one inline simulator script, found {len(scripts)}")
+          Path("/tmp/sfr-paper-trading.js").write_text(scripts[0], encoding="utf-8")
+          required = [
+              "SIMULATION ONLY — NOT REAL TRADING",
+              "No blockchain transaction occurred",
+              "Your starting 1,000 SFR is a practice balance",
+              "0.30% simulated fee",
+          ]
+          missing = [item for item in required if item not in page]
+          if missing:
+              raise SystemExit("Missing safety disclosures: " + ", ".join(missing))
+          print("PASS: simulator safety disclosures are present.")
+          PY
+          node --check /tmp/sfr-paper-trading.js
+      - name: Confirm no wallet signing or transaction submission code
+        run: |
+          if grep -Eiq 'window\\.solana|wallet\\.signTransaction|sendTransaction|signAndSendTransaction' paper-trading.html; then
+            echo "Unexpected wallet or transaction integration found in demo simulator."
+            exit 1
+          fi
+          echo "PASS: simulator contains no wallet signing or transaction submission integration."
